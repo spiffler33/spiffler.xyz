@@ -15,11 +15,11 @@
 // nothing above it. Paths in PRECACHE are absolute and base-prefixed by the
 // plugin; nothing here assumes the site root.
 
-const VERSION = "e3dcc07c78074024";
+const VERSION = "6895b36d224d190d";
 const PRECACHE = [
   "/tinker/fcved/",
-  "/tinker/fcved/assets/index-B3axo2Is.css",
-  "/tinker/fcved/assets/index-CRqCySFe.js",
+  "/tinker/fcved/assets/index-9ivUuI78.css",
+  "/tinker/fcved/assets/index-D4UO3JCw.js",
   "/tinker/fcved/data/players.json",
   "/tinker/fcved/data/teams.json",
   "/tinker/fcved/fonts/OFL.txt",
