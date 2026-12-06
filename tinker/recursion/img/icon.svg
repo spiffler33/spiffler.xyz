@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#020e28"/>
+   <stop offset="0.55" stop-color="#0c1d45"/>
+   <stop offset="0.8" stop-color="#2f4275"/>
+   <stop offset="0.93" stop-color="#6f6390"/>
+   <stop offset="1" stop-color="#c98083"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#6e5677"/>
+   <stop offset="0.4" stop-color="#2d3560"/>
+   <stop offset="1" stop-color="#071639"/>
+  </linearGradient>
+  <filter id="wide" x="-200%" y="-30%" width="500%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="mid" x="-200%" y="-30%" width="500%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  <radialGradient id="tip"><stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="180" height="140" fill="url(#sky)"/>
+ <rect y="140" width="180" height="40" fill="url(#water)"/>
+ <g stroke-linecap="round" fill="none">
+  <g filter="url(#wide)" stroke-width="10" opacity="0.9">
+   <path d="M50 140V96" stroke="#7fe3c0"/><path d="M70 140V86" stroke="#ffb88a"/><path d="M90 140V80" stroke="#7fb2ff"/><path d="M110 140V88" stroke="#ff8fb1"/><path d="M130 140V90" stroke="#ffd56b"/>
+  </g>
+  <g filter="url(#mid)" stroke-width="5" opacity="0.85">
+   <path d="M50 140V96" stroke="#7fe3c0"/><path d="M70 140V86" stroke="#ffb88a"/><path d="M90 140V80" stroke="#7fb2ff"/><path d="M110 140V88" stroke="#ff8fb1"/><path d="M130 140V90" stroke="#ffd56b"/>
+  </g>
+  <g filter="url(#mid)" stroke-width="3" opacity="0.6" stroke-dasharray="5 3">
+   <path d="M50 145V168" stroke="#7fe3c0"/><path d="M70 145V172" stroke="#ffb88a"/><path d="M90 145V175" stroke="#7fb2ff"/><path d="M110 145V171" stroke="#ff8fb1"/><path d="M130 145V170" stroke="#ffd56b"/>
+  </g>
+  <g stroke-width="2.6">
+   <path d="M50 140V96" stroke="#dff8ef"/><path d="M70 140V86" stroke="#ffeee2"/><path d="M90 140V80" stroke="#dfecff"/><path d="M110 140V88" stroke="#ffe3eb"/><path d="M130 140V90" stroke="#fff4da"/>
+  </g>
+ </g>
+ <g fill="url(#tip)"><circle cx="50" cy="96" r="7"/><circle cx="70" cy="86" r="7"/><circle cx="90" cy="80" r="7"/><circle cx="110" cy="88" r="7"/><circle cx="130" cy="90" r="7"/></g>
+ <path d="M0 140.5H180" stroke="#f0c0b0" stroke-opacity="0.45" stroke-width="1"/>
+</svg>
