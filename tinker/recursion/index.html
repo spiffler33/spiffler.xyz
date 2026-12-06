@@ -96,7 +96,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 @media (hover:none){.k b{display:none}}
 
 /* end */
-#s-end{align-items:center;overflow-y:auto;background:rgba(2,6,20,.6)}
+#s-end{align-items:center;overflow-y:auto;background:rgba(2,6,20,.74)}
 .endw{margin:auto;width:min(520px,92vw);text-align:center;padding:34px 0 30px}
 .legend{display:flex;justify-content:center;gap:22px;color:var(--dim);font-size:12px;margin:4px 0 8px}
 .legend span::before{content:"";display:inline-block;width:18px;height:0;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:7px}
@@ -323,6 +323,7 @@ function setMusic(v, tc) {
 }
 function playTrack(name, loop, vol) {
  const src = TRACK[name]; if (!src) return;
+ if (useGen) return; // the generated score follows the screen on its own (frame)
  if (music.dataset.name === name) { setMusic(vol); if (music.paused && !muted) music.play().catch(() => {}); return; }
  setMusic(0, 0.2);
  clearTimeout(trackTimer);
@@ -332,9 +333,11 @@ function playTrack(name, loop, vol) {
   setMusic(vol, 0.8);
  }, music.src ? 650 : 0);
 }
-music.addEventListener('error', () => { // a level's own score missing: fall back to the theme
+music.addEventListener('error', () => {
  const n = music.dataset.name;
+ // a level's own score missing: fall back to the theme; no theme either: generate the score
  if (n !== 'theme' && n !== 'coda') { music.dataset.name = 'theme'; music.loop = true; music.src = TRACK.theme; if (!muted) music.play().catch(() => {}); }
+ else if (n === 'theme') { useGen = true; music.removeAttribute('src'); GEN.start(); }
 });
 function tone(freq, gain, dur, type) {
  if (!AC || muted || !fx) return;
@@ -344,13 +347,94 @@ function tone(freq, gain, dur, type) {
  o.connect(g); g.connect(fx); o.start(t0); o.stop(t0 + dur + 0.05);
 }
 function bell() { tone(NOTE[2] * 2, 0.07, 3.2); setTimeout(() => tone(NOTE[4] * 2, 0.05, 3), 120); }
+/* ---------- a generated score, for when the recorded music is not there ----------
+   Slow post-rock at the lake, in D like the recorded score: a low drone, a
+   pad through a closing filter, and a clean picked arpeggio into a
+   dotted-eighth delay and a long hall. Intensity follows the stretch. */
+let useGen = false, genSwellUntil = 0;
+const GEN = (() => {
+ let on = false, timer = 0, next = 0, step = 0, out = null, verb = null, dly = null, padBus = null, chordIdx = 0, level = 0.4;
+ const E8 = 60 / 76 / 2;
+ const CH = [
+  { pad: [146.83, 220.00, 329.63, 369.99], arp: [587.33, 440.00, 659.26, 739.99, 880.00, 659.26, 587.33, 739.99] }, // D add9
+  { pad: [123.47, 185.00, 220.00, 293.66], arp: [493.88, 369.99, 440.00, 587.33, 739.99, 587.33, 493.88, 440.00] }, // B minor 7
+  { pad: [98.00, 146.83, 185.00, 246.94], arp: [392.00, 493.88, 587.33, 739.99, 587.33, 493.88, 392.00, 293.66] },  // G major 7
+  { pad: [110.00, 146.83, 164.81, 220.00], arp: [440.00, 587.33, 659.26, 880.00, 659.26, 587.33, 440.00, 329.63] }  // A sus4
+ ];
+ function hall(sec, decay) {
+  const n = Math.floor(AC.sampleRate * sec), b = AC.createBuffer(2, n, AC.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decay); }
+  return b;
+ }
+ function build() {
+  out = AC.createGain(); out.gain.value = 0;
+  const comp = AC.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+  out.connect(comp); comp.connect(AC.destination);
+  verb = AC.createConvolver(); verb.buffer = hall(4.2, 2.8);
+  const wet = AC.createGain(); wet.gain.value = 0.5; verb.connect(wet); wet.connect(out);
+  dly = AC.createDelay(2); dly.delayTime.value = E8 * 1.5;
+  const fb = AC.createGain(); fb.gain.value = 0.36; const dlp = AC.createBiquadFilter(); dlp.type = 'lowpass'; dlp.frequency.value = 2200;
+  dly.connect(dlp); dlp.connect(fb); fb.connect(dly); dlp.connect(out); dlp.connect(verb);
+  padBus = AC.createBiquadFilter(); padBus.type = 'lowpass'; padBus.frequency.value = 900; padBus.Q.value = 0.3;
+  const pg = AC.createGain(); pg.gain.value = 0.55; padBus.connect(pg); pg.connect(out); pg.connect(verb);
+  for (const [f, v] of [[73.42, 0.07], [110, 0.035]]) {
+   const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.value = v;
+   o.connect(g); g.connect(out); g.connect(verb); o.start();
+  }
+ }
+ function pad(t, freqs, dur) {
+  for (const f of freqs) for (const det of [-7, 6]) {
+   const o = AC.createOscillator(), g = AC.createGain();
+   o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det;
+   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.018, t + 2.4);
+   g.gain.setValueAtTime(0.018, t + dur - 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 3);
+   o.connect(g); g.connect(padBus); o.start(t); o.stop(t + dur + 3.1);
+  }
+ }
+ function pluck(t, f, v) {
+  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain(), lp = AC.createBiquadFilter();
+  o.type = 'triangle'; o2.type = 'sawtooth'; o.frequency.value = f; o2.frequency.value = f; o2.detune.value = 4;
+  lp.type = 'lowpass'; lp.frequency.value = 2400; lp.Q.value = 0.7; g2.gain.value = 0.22;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(dly); lp.connect(out); lp.connect(verb);
+  o.start(t); o2.start(t); o.stop(t + 1.3); o2.stop(t + 1.3);
+ }
+ function tick() {
+  if (!on || !AC) return;
+  // a throttled timer (background tab, busy phone) skips the missed notes instead of playing them all at once
+  if (next < AC.currentTime) next = AC.currentTime + 0.05;
+  const quiet = muted || document.hidden; // keep time, make no sound
+  while (next < AC.currentTime + 0.25) {
+   if (step % 16 === 0) { chordIdx = Math.floor(step / 16) % CH.length; if (!quiet) pad(next, CH[chordIdx].pad, 16 * E8); }
+   const a = Math.min(1, Math.max(0, (level - 0.3) / 0.5));
+   if (!quiet && a > 0 && (level >= 0.5 || step % 2 === 0)) pluck(next, CH[chordIdx].arp[step % 8], 0.045 * a * (step % 4 === 0 ? 1 : 0.7));
+   next += E8; step++;
+  }
+  padBus.frequency.setTargetAtTime(550 + level * 1500, AC.currentTime, 1.5);
+ }
+ function sync(tc) { if (out && AC) out.gain.setTargetAtTime(on && !muted && !document.hidden ? 0.85 : 0, AC.currentTime, tc || 0.3); }
+ return {
+  start() {
+   if (!AC || on) return;
+   if (!out) build();
+   on = true; next = AC.currentTime + 0.1; step = 0;
+   sync(1.5);
+   timer = setInterval(tick, 50); tick();
+  },
+  stop() { if (!on) return; on = false; clearInterval(timer); sync(0.8); },
+  set(v) { level = v; },
+  sync
+ };
+})();
+document.addEventListener('visibilitychange', () => GEN.sync());
 function updateMute() { $('#mute').textContent = muted ? 'sound off' : 'sound on'; $('#mute').setAttribute('aria-pressed', String(muted)); }
 updateMute();
 $('#mute').onclick = () => {
  muted = !muted; store.set('muted', muted); updateMute(); unlock();
  if (muted) { music.pause(); voice.pause(); }
- else if (music.src) music.play().catch(() => {});
+ else if (music.src && !useGen) music.play().catch(() => {});
  setMusic(musicLevel || 0.5);
+ GEN.sync();
 };
 
 /* ---------- crawl: lines surface out of blur, one at a time ---------- */
@@ -431,7 +515,7 @@ function press(i) {
 function handle(out) {
  for (const o of out) {
   if (o.type === 'land') { for (let j = 0; j < 5; j++) flash[j] = Math.min(1, flash[j] + Math.abs(o.values[j]) / 8); }
-  else if (o.type === 'event') { caption(`age ${Math.floor(o.age)}. ${o.text}`, 4800); bell(); }
+  else if (o.type === 'event') { caption(`age ${Math.floor(o.age)}. ${o.text}`, 4800); bell(); genSwellUntil = performance.now() + 4000; }
   else if (o.type === 'end') finish(o.reason);
  }
  if (hintIdx < hints.length && s.t >= hints[hintIdx][0]) caption(hints[hintIdx++][1], 6000);
@@ -706,6 +790,14 @@ function frame(ts) {
  beamA += (ba - beamA) * (1 - Math.exp(-dt * (ba ? 3 : 1.1)));
  const ia = cur === 'start' ? 0.7 : cur === 'crawl' ? 1 : 0;
  idleA += (ia - idleA) * (1 - Math.exp(-dt * 2.5));
+ if (useGen) {
+  let lv = 0.42;
+  if (cur === 'crawl') lv = 0.34;
+  else if (cur === 'end') lv = 0.22;
+  else if (cur === 'play' && s) lv = paused ? 0.2 : s.phase === 'ended' ? 0.25 : 0.5 + 0.35 * Math.sin(Math.PI * Math.min(1, RE.view(s).progress));
+  if (performance.now() < genSwellUntil) lv = Math.min(1, lv + 0.2);
+  GEN.set(lv);
+ }
  draw(dt, tt);
  if (cur === 'play') hud();
  requestAnimationFrame(frame);
@@ -798,7 +890,7 @@ $('#keep').onclick = () => {
 
 // a link with ?seed= starts that exact life straight away (after one tap, for sound)
 if (cfg.seed != null) $('#begin').textContent = 'Begin this life';
-window.__recursion = { get state() { return s; }, get screen() { return cur; }, press, startPlay, show };
+window.__recursion = { get state() { return s; }, get screen() { return cur; }, get paused() { return paused; }, get generatedScore() { return useGen; }, press, startPlay, show };
 })();
 </script>
 </body>
