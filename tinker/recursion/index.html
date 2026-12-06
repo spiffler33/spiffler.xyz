@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06070d">
+<meta name="theme-color" content="#020e28">
 <meta name="description" content="Recursion. Five lights, five keys, one life. Hold the shape you chose for as long as you can.">
 <title>Recursion</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070d'/%3E%3Cpath d='M9 26V15M13 26V10M17 26V13M21 26V8M25 26V16' stroke='%23eef0f6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -19,7 +19,7 @@
 @font-face{font-family:Manrope;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/manrope-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
-:root{color-scheme:dark;--ink:#eef0f6;--dim:#9aa3b8;--line:rgba(238,240,246,.16);--bg:#06070d}
+:root{color-scheme:dark;--ink:#eef0f6;--dim:#a3abc2;--line:rgba(238,240,246,.18);--bg:#020e28}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);overflow:hidden}
 body{font:15px/1.5 Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -31,9 +31,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .bgimg.ready.show{opacity:1}
 .bgimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s}
 .bgimg video.ready{opacity:1}
-.veil{position:fixed;inset:0;z-index:1;background:rgba(6,7,13,.42);opacity:0;transition:opacity 1.2s,background 1.2s;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;background:rgba(2,8,26,.38);opacity:0;transition:opacity 1.2s,background 1.2s;pointer-events:none}
 .veil.show{opacity:1}
-.veil.deep{background:rgba(6,7,13,.58)}
+.veil.deep{background:rgba(2,8,26,.55)}
 .scr{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(1.03);
  transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),visibility 0s linear .9s;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -48,9 +48,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .agebox{display:flex;align-items:center;justify-content:center;gap:22px;margin:2px 0 0}
 .age{font-size:clamp(76px,22vw,100px);line-height:1;width:2.2ch;font-variant-numeric:tabular-nums}
 .stp{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:24px;line-height:1;cursor:pointer;touch-action:none}
-.note{color:var(--dim);font-size:13px;margin:2px 0 clamp(14px,3.2vh,28px);min-height:1.5em}
+.note{color:var(--dim);text-shadow:0 1px 10px rgba(2,8,26,.95),0 0 3px rgba(2,8,26,.9);font-size:13px;margin:2px 0 clamp(14px,3.2vh,28px);min-height:1.5em}
 .pills{display:flex;justify-content:center;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
-.pill{border:1px solid var(--line);background:rgba(6,7,13,.35);color:var(--dim);border-radius:99px;padding:10px 18px;cursor:pointer;min-height:44px;transition:background .25s,color .25s}
+.pill{border:1px solid var(--line);background:rgba(4,12,34,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--dim);border-radius:99px;padding:10px 18px;cursor:pointer;min-height:44px;transition:background .25s,color .25s}
 .pill.on{color:#0a0b12;background:var(--ink);border-color:var(--ink)}
 .go{font-size:16px;letter-spacing:.04em;color:#0a0b12;background:var(--ink);border:0;border-radius:99px;padding:15px 50px;cursor:pointer;margin-top:clamp(6px,2vh,18px)}
 .small{color:var(--dim);font-size:12px;margin:18px 0 0;letter-spacing:.03em}
@@ -96,7 +96,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 @media (hover:none){.k b{display:none}}
 
 /* end */
-#s-end{align-items:center;overflow-y:auto;background:rgba(5,6,11,.66)}
+#s-end{align-items:center;overflow-y:auto;background:rgba(2,6,20,.6)}
 .endw{margin:auto;width:min(520px,92vw);text-align:center;padding:34px 0 30px}
 .legend{display:flex;justify-content:center;gap:22px;color:var(--dim);font-size:12px;margin:4px 0 8px}
 .legend span::before{content:"";display:inline-block;width:18px;height:0;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:7px}
@@ -375,7 +375,7 @@ scr.crawl.addEventListener('click', () => { if (cur === 'crawl') startPlay(); })
 /* ---------- play ---------- */
 let s = null, playing = false, paused = false, acc = 0, holdUntil = 0, finishedAt = 0;
 let dx = [50, 50, 50, 50, 50], dT = [60, 60, 60, 60, 60], flash = [0, 0, 0, 0, 0], chev = [], pulses = [];
-let skyF = 0.1, beamA = 0, chordT = 0, hints = [], hintIdx = 0, evtTimer = 0, lastRun = null;
+let skyF = 0.12, beamA = 0, idleA = 1, chordT = 0, hints = [], hintIdx = 0, evtTimer = 0, lastRun = null;
 const kb = $('#keys');
 kb.innerHTML = ORDER.map(i => {
  const a = ACTS[i];
@@ -476,50 +476,139 @@ let W = 0, H = 0, dpr = 1;
 function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
 addEventListener('resize', size);
 size();
-const SKY = [[0, '#0b1026', '#2b2142'], [0.12, '#16234d', '#b8706a'], [0.32, '#173f6e', '#5a8fb0'], [0.6, '#2a2552', '#d08a4f'], [0.82, '#1a1435', '#6b3550'], [1, '#04050a', '#120f1e']];
+// The sky is the clock: one day per stretch. Stops run from the top of the sky
+// down to the horizon. Dawn is sampled from the key art; the rest of the day
+// keeps a deep blue top and changes the light at the horizon.
 const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
+const dim = (a, f) => a.map(v => Math.round(v * f));
 const rgb = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a == null ? 1 : a})`;
 const COLRGB = COL.map(hx);
+const CORE = COLRGB.map(c => mix(c, [255, 255, 255], 0.5));
+const SKY_AT = [0, 0.3, 0.58, 0.78, 0.9, 1];
+const SKY = [
+ [0.00, ['#01061a', '#040d2a', '#0c1a42', '#26356a', '#4c4a7c', '#6e5a84']],
+ [0.12, ['#020e28', '#071639', '#152b57', '#3f5282', '#8e7998', '#d18381']],
+ [0.34, ['#06204c', '#0f3366', '#234f8a', '#4c76aa', '#88a2c4', '#d2c6c0']],
+ [0.60, ['#061a42', '#0e2656', '#22386e', '#57588a', '#ae7c86', '#eea36e']],
+ [0.82, ['#040b26', '#091536', '#18224f', '#3c3668', '#7c4a6e', '#b65a6a']],
+ [1.00, ['#010311', '#020718', '#050d24', '#0b1532', '#131b3b', '#1b2145']]
+].map(([f, st]) => [f, st.map(hx)]);
 function sky(f) {
  let i = 0; while (i < SKY.length - 2 && f > SKY[i + 1][0]) i++;
- const [a0, t0, b0] = SKY[i], [a1, t1, b1] = SKY[i + 1], k = Math.min(1, Math.max(0, (f - a0) / (a1 - a0)));
- return [mix(hx(t0), hx(t1), k), mix(hx(b0), hx(b1), k)];
+ const [a0, s0] = SKY[i], [a1, s1] = SKY[i + 1], k = Math.min(1, Math.max(0, (f - a0) / (a1 - a0)));
+ return s0.map((c, n) => mix(c, s1[n], k));
 }
-const stars = Array.from({ length: 90 }, (_, i) => [(Math.sin(i * 91.7) * 0.5 + 0.5), (Math.sin(i * 37.3) * 0.5 + 0.5) * 0.6, (Math.sin(i * 13.1) * 0.5 + 0.5)]);
-const motes = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), s: 0.3 + Math.random() * 0.7, p: Math.random() * 6 }));
+const stars = Array.from({ length: 70 }, (_, i) => [(Math.sin(i * 91.7) * 0.5 + 0.5), Math.pow(Math.sin(i * 37.3) * 0.5 + 0.5, 1.6) * 0.62, (Math.sin(i * 13.1) * 0.5 + 0.5)]);
+const motes = Array.from({ length: 36 }, () => ({ x: Math.random(), y: Math.random(), s: 0.3 + Math.random() * 0.7, p: Math.random() * 6 }));
+const mist = Array.from({ length: 4 }, (_, i) => ({ x: Math.random(), w: 0.35 + Math.random() * 0.3, v: (i % 2 ? 1 : -1) * (0.004 + Math.random() * 0.006), a: 0.05 + Math.random() * 0.04 }));
+function hills(c, hz, st) {
+ const far = dim(mix(st[4], st[3], 0.55), 0.8), near = dim(mix(st[3], st[2], 0.55), 0.6);
+ [[far, 0.024, 1.3, 0.4], [near, 0.015, 2.1, 1.7]].forEach(([col, amp, fr, ph]) => {
+  c.fillStyle = rgb(col); c.beginPath(); c.moveTo(0, hz + 1);
+  for (let px = 0; px <= W + 6; px += 6) {
+   const u = px / W, edge = 0.35 + 0.65 * Math.pow(Math.abs(2 * u - 1), 1.4);
+   c.lineTo(px, hz - H * amp * edge * (0.75 + 0.25 * Math.sin(u * fr * 6.283 + ph)));
+  }
+  c.lineTo(W, hz + 1); c.closePath(); c.fill();
+ });
+}
+function scene(dt, tt) {
+ const c = cx, st = sky(skyF), hz = H * 0.70;
+ let g = c.createLinearGradient(0, 0, 0, hz);
+ SKY_AT.forEach((p, n) => g.addColorStop(p, rgb(st[n])));
+ c.fillStyle = g; c.fillRect(0, 0, W, hz + 1);
+ // the light under the horizon drifts left to right through the stretch
+ const gx = W * (0.25 + 0.5 * skyF), gr = Math.max(W, H) * 0.6;
+ c.save(); c.translate(gx, hz); c.scale(1, 0.28);
+ let rg = c.createRadialGradient(0, 0, 0, 0, 0, gr); rg.addColorStop(0, rgb(st[5], 0.32)); rg.addColorStop(1, rgb(st[5], 0));
+ c.fillStyle = rg; c.fillRect(-gr, -gr, gr * 2, gr); c.restore();
+ const lum = (st[3][0] * 0.3 + st[3][1] * 0.59 + st[3][2] * 0.11) / 255, dark = Math.max(0, Math.min(1, 1.15 - lum * 2.2));
+ c.fillStyle = '#fff';
+ for (const [sx, sy, sz] of stars) { c.globalAlpha = dark * 0.75 * (0.25 + 0.75 * sz) * (0.65 + 0.35 * Math.sin(tt * 1.1 + sz * 9)); c.fillRect(sx * W, sy * hz, 1.3, 1.3); }
+ c.globalAlpha = 1;
+ // the water: the sky again, darker, with mist lying on it
+ g = c.createLinearGradient(0, hz, 0, H);
+ g.addColorStop(0, rgb(dim(mix(st[5], st[4], 0.4), 0.85)));
+ g.addColorStop(0.1, rgb(dim(mix(st[4], st[5], 0.3), 0.85)));
+ g.addColorStop(0.25, rgb(dim(mix(st[5], st[4], 0.5), 0.7)));
+ g.addColorStop(0.33, rgb(dim(st[4], 0.78)));
+ g.addColorStop(0.5, rgb(dim(st[3], 0.78)));
+ g.addColorStop(0.66, rgb(dim(st[2], 0.8)));
+ g.addColorStop(0.83, rgb(st[1]));
+ g.addColorStop(1, rgb(st[0]));
+ c.fillStyle = g; c.fillRect(0, hz, W, H - hz);
+ hills(c, hz, st);
+ const mc = mix(st[5], [255, 255, 255], 0.25);
+ g = c.createLinearGradient(0, hz - H * 0.02, 0, hz + H * 0.06);
+ g.addColorStop(0, rgb(mc, 0)); g.addColorStop(0.3, rgb(mc, 0.16)); g.addColorStop(0.55, rgb(mc, 0.1)); g.addColorStop(1, rgb(mc, 0));
+ c.fillStyle = g; c.fillRect(0, hz - H * 0.02, W, H * 0.08);
+ for (const m of mist) {
+  m.x += m.v * dt; if (m.x > 1.4) m.x = -0.4; if (m.x < -0.4) m.x = 1.4;
+  c.save(); c.translate(m.x * W, hz + H * 0.012); c.scale(1, 0.06);
+  const mg = c.createRadialGradient(0, 0, 0, 0, 0, W * m.w); mg.addColorStop(0, rgb(mc, m.a)); mg.addColorStop(1, rgb(mc, 0));
+  c.fillStyle = mg; c.beginPath(); c.arc(0, 0, W * m.w, 0, 7); c.fill(); c.restore();
+ }
+ c.save(); c.globalCompositeOperation = 'lighter';
+ for (const m of motes) {
+  m.y -= 0.0006 * m.s * dt * 60; if (m.y < 0) m.y = 1;
+  const mx = m.x * W + Math.sin(tt * 0.5 + m.p) * 8, my = hz * 0.25 + m.y * hz * 0.75;
+  c.fillStyle = `rgba(255,238,215,${0.14 * m.s * (0.5 + 0.5 * Math.sin(tt * 2 + m.p))})`; c.beginPath(); c.arc(mx, my, 1.1 * m.s + 0.3, 0, 7); c.fill();
+ }
+ c.restore();
+ return hz;
+}
 function halo(c, X, TY, on, front, rx) {
  const ry = rx * 0.24; c.save();
- c.strokeStyle = on ? 'rgba(255,255,255,1)' : `rgba(255,255,255,${front ? 0.88 : 0.4})`; c.lineWidth = on ? 5 : 3.6;
- if (on) { c.shadowColor = '#fff'; c.shadowBlur = 18; }
+ c.strokeStyle = on ? 'rgba(255,255,255,1)' : `rgba(255,255,255,${front ? 0.82 : 0.36})`; c.lineWidth = on ? 3.6 : 2.8;
+ if (on) { c.shadowColor = '#fff'; c.shadowBlur = 14; }
  c.beginPath(); c.ellipse(X, TY, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); c.stroke(); c.restore();
 }
-function orb(c, X, Y, col, R) {
- const g = c.createRadialGradient(X, Y, 0, X, Y, R * 2.6); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.22, rgb(col, 0.95)); g.addColorStop(1, rgb(col, 0));
- c.fillStyle = g; c.beginPath(); c.arc(X, Y, R * 2.6, 0, 7); c.fill();
-}
-function splash(c, X, hz, col, r, a) {
- c.save(); c.translate(X, hz); c.scale(1, 0.2);
- const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, rgb(col, a)); g.addColorStop(1, rgb(col, 0));
- c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.restore();
-}
-function beam(c, X, Y, TY, hz, col, on, fl, j, hc, tt, rx) {
- halo(c, X, TY, on, 0, rx);
+// A light: a thin bright core in a soft glow, fading upward at the tip, with a
+// spark where it meets the water and a long broken streak below (the key art).
+function beam(c, X, Y, TY, hz, j, on, fl, tt, rx) {
+ const col = COLRGB[j], core = on ? mix(CORE[j], [255, 255, 255], 0.4) : CORE[j], L = Math.max(0, hz - Y), A0 = c.globalAlpha;
+ if (rx) halo(c, X, TY, on, 0, rx);
  c.save(); c.globalCompositeOperation = 'lighter';
- let w = 36 + fl * 26;
- { const hh = (hz - Y) / 2 + w * 0.6; c.save(); c.translate(X, (Y + hz) / 2); c.scale(1, hh / w);
-  const rg = c.createRadialGradient(0, 0, 0, 0, 0, w); rg.addColorStop(0, rgb(col, 0.3 + fl * 0.2)); rg.addColorStop(0.6, rgb(col, 0.1)); rg.addColorStop(1, rgb(col, 0));
-  c.fillStyle = rg; c.beginPath(); c.arc(0, 0, w, 0, 7); c.fill(); c.restore(); }
- w = 12; const g = c.createLinearGradient(X - w, 0, X + w, 0); g.addColorStop(0, rgb(col, 0)); g.addColorStop(0.5, rgb(col, 0.9)); g.addColorStop(1, rgb(col, 0));
- c.fillStyle = g; c.fillRect(X - w, Y, w * 2, hz - Y);
- c.fillStyle = rgb(mix(col, [255, 255, 255], 0.75), 0.95); c.fillRect(X - 2, Y, 4, hz - Y);
- orb(c, X, Y, col, 9 + fl * 9 + (on ? 5 : 0)); splash(c, X, hz, col, 72, 0.55);
- for (let y = 0; y < hc * 0.8; y += 4) {
-  const k = 1 - y / (hc * 0.8), wob = Math.sin(y * 0.09 - tt * 2.2 + j) * (1.5 + y * 0.03);
-  c.fillStyle = rgb(col, 0.34 * k); c.fillRect(X - 5 + wob, hz + y, 10, 2);
-  c.fillStyle = rgb(col, 0.07 * k); c.fillRect(X - 26 + wob * 1.4, hz + y, 52, 2);
+ const ow = 22 + fl * 16, iw = 7 + fl * 5;
+ let g = c.createLinearGradient(X - ow, 0, X + ow, 0); g.addColorStop(0, rgb(col, 0)); g.addColorStop(0.5, rgb(col, 0.13 + fl * 0.16 + (on ? 0.05 : 0))); g.addColorStop(1, rgb(col, 0));
+ c.fillStyle = g; c.fillRect(X - ow, Y, ow * 2, L);
+ g = c.createLinearGradient(X - iw, 0, X + iw, 0); g.addColorStop(0, rgb(col, 0)); g.addColorStop(0.5, rgb(col, 0.55 + fl * 0.3)); g.addColorStop(1, rgb(col, 0));
+ c.fillStyle = g; c.fillRect(X - iw, Y, iw * 2, L);
+ c.fillStyle = rgb(core, 0.95); c.fillRect(X - 1.75, Y, 3.5, L);
+ const fh = 26 + fl * 20;
+ g = c.createLinearGradient(0, Y - fh, 0, Y); g.addColorStop(0, rgb(core, 0)); g.addColorStop(1, rgb(core, 0.8));
+ c.fillStyle = g; c.fillRect(X - 1.75, Y - fh, 3.5, fh);
+ g = c.createLinearGradient(0, Y - fh, 0, Y); g.addColorStop(0, rgb(col, 0)); g.addColorStop(1, rgb(col, 0.3));
+ c.fillStyle = g; c.fillRect(X - iw, Y - fh, iw * 2, fh);
+ const tr = 9 + fl * 8 + (on ? 3 : 0);
+ g = c.createRadialGradient(X, Y, 0, X, Y, tr); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.25, rgb(core, 0.8)); g.addColorStop(1, rgb(col, 0));
+ c.fillStyle = g; c.beginPath(); c.arc(X, Y, tr, 0, 7); c.fill();
+ c.save(); c.translate(X, hz); c.scale(1, 0.3);
+ g = c.createRadialGradient(0, 0, 0, 0, 0, 30); g.addColorStop(0, rgb(core, 0.75)); g.addColorStop(0.3, rgb(col, 0.3)); g.addColorStop(1, rgb(col, 0));
+ c.fillStyle = g; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill(); c.restore();
+ const RL = Math.min(H - hz, L * 0.95 + 10), n = 18, sh = RL / n;
+ const rg = c.createLinearGradient(X - 9, 0, X + 9, 0); rg.addColorStop(0, rgb(col, 0)); rg.addColorStop(0.5, rgb(col, 0.32)); rg.addColorStop(1, rgb(col, 0));
+ for (let k = 0; k < n; k++) {
+  const a = Math.pow(1 - k / n, 1.6), off = Math.sin(tt * 1.7 + k * 1.31 + j * 2.1) * (0.6 + k * 0.12);
+  c.globalAlpha = A0 * a;
+  c.fillStyle = rg; c.fillRect(X - 9 + off, hz + k * sh, 18, Math.max(1, sh - 1));
+  c.fillStyle = rgb(core, 0.5); c.fillRect(X - 1.2 + off, hz + k * sh, 2.4, Math.max(1, sh - 1));
  }
- c.restore(); halo(c, X, TY, on, 1, rx);
+ c.globalAlpha = A0;
+ c.restore();
+ if (rx) halo(c, X, TY, on, 1, rx);
+}
+// before a life starts: the five lights at rest, as in the key art
+const ART_LEN = [0.129, 0.161, 0.175, 0.153, 0.157];
+function idleBeams(c, hz, tt) {
+ const sp = W < H ? W * 0.14 : Math.min(W * 0.058, 96);
+ c.save(); c.globalAlpha = idleA;
+ for (let j = 0; j < 5; j++) {
+  const L = H * ART_LEN[j] * (1 + 0.03 * Math.sin(tt * 0.7 + j * 1.9));
+  beam(c, W / 2 + (j - 2) * sp, hz - L, 0, hz, j, false, 0, tt, 0);
+ }
+ c.restore();
 }
 function columnsX() {
  const out = [];
@@ -532,36 +621,12 @@ function columnsX() {
 let lastHud = '';
 function draw(dt, tt) {
  const c = cx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
- const [top, bot] = sky(skyF), hz = H * 0.70;
- let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, rgb(top)); g.addColorStop(1, rgb(bot)); c.fillStyle = g; c.fillRect(0, 0, W, hz);
- const dark = 1 - Math.min(1, (bot[0] + bot[1] + bot[2]) / 420);
- c.fillStyle = '#fff';
- for (const [sx, sy, sz] of stars) { c.globalAlpha = dark * 0.7 * (0.3 + 0.7 * sz) * (0.6 + 0.4 * Math.sin(tt * 1.3 + sz * 9)); c.fillRect(sx * W, sy * hz, 1.2, 1.2); }
- c.globalAlpha = 1;
- // the sun crosses once per stretch
- const sa = Math.PI * (1 - skyF), sxp = W / 2 + Math.cos(sa) * W * 0.42, syp = hz - Math.sin(sa) * hz * 0.62;
- if ((cur === 'play' || cur === 'end') && skyF > 0.02 && skyF < 0.97) {
-  const sg = c.createRadialGradient(sxp, syp, 0, sxp, syp, 90); sg.addColorStop(0, 'rgba(255,236,200,.55)'); sg.addColorStop(1, 'rgba(255,236,200,0)');
-  c.fillStyle = sg; c.fillRect(sxp - 90, syp - 90, 180, 180);
-  c.fillStyle = 'rgba(255,244,225,.95)'; c.beginPath(); c.arc(sxp, syp, 11, 0, 7); c.fill();
- }
- [[0.035, 0.55, 1.7], [0.022, 0.75, 2.9]].forEach(([amp, shade, fr], n) => {
-  c.fillStyle = rgb(mix(bot, [6, 7, 13], shade)); c.beginPath(); c.moveTo(0, hz);
-  for (let px = 0; px <= W + 8; px += 8) c.lineTo(px, hz - H * amp * (0.6 + 0.4 * Math.sin(px / W * fr * 3 + n * 2)) - (n ? 0 : H * 0.01));
-  c.lineTo(W, hz); c.fill();
- });
- g = c.createLinearGradient(0, hz, 0, H); g.addColorStop(0, rgb(mix(bot, [6, 7, 13], 0.55))); g.addColorStop(1, '#05060b'); c.fillStyle = g; c.fillRect(0, hz, W, H - hz);
- c.save(); c.globalCompositeOperation = 'lighter';
- for (const m of motes) {
-  m.y -= 0.0007 * m.s * dt * 60; if (m.y < 0) m.y = 1;
-  const mx = m.x * W + Math.sin(tt * 0.5 + m.p) * 8, my = hz * 0.2 + m.y * hz * 0.8;
-  c.fillStyle = `rgba(255,238,205,${0.22 * m.s * (0.5 + 0.5 * Math.sin(tt * 2 + m.p))})`; c.beginPath(); c.arc(mx, my, 1.1 * m.s + 0.4, 0, 7); c.fill();
- }
- c.restore();
+ const hz = scene(dt, tt);
+ if (idleA > 0.01) idleBeams(c, hz, tt);
  if (!s || beamA < 0.01) return;
 
  // the five lights
- const X = columnsX(), gap = Math.abs(X[1] - X[0]) || 80, rx = Math.max(18, Math.min(34, gap * 0.3));
+ const X = columnsX(), gap = Math.abs(X[1] - X[0]) || 80, rx = Math.max(16, Math.min(30, gap * 0.26));
  const maxH = hz - H * 0.22, now = performance.now(), vt = s.t + acc;
  const ease = 1 - Math.exp(-dt * 9);
  for (let j = 0; j < 5; j++) { dx[j] += (s.x[j] - dx[j]) * ease; dT[j] += (s.target[j] - dT[j]) * ease; }
@@ -570,12 +635,12 @@ function draw(dt, tt) {
  for (let j = 0; j < 5; j++) {
   const hc = maxH * dx[j] / 100, ht = maxH * dT[j] / 100, on = Math.abs(s.x[j] - s.target[j]) <= RE.SCORING.tol;
   if (!on) all = false;
-  beam(c, X[j], hz - hc, hz - ht, hz, COLRGB[j], on, flash[j], j, hc, tt, rx);
+  beam(c, X[j], hz - hc, hz - ht, hz, j, on, flash[j], tt, rx);
   for (const ch of chev) {
    if (ch.j !== j) continue;
    const a = (now - ch.t) / 1000; if (a > 1) continue;
-   const sg = ch.v >= 0 ? 1 : -1, sz = 5 + Math.min(9, Math.abs(ch.v) * 0.55), cy = hz - hc - 36 - sg * a * 28, cxh = X[j] + gap * 0.3;
-   c.save(); c.globalAlpha = beamA * (1 - a); c.strokeStyle = COL[j]; c.lineWidth = 3.6; c.lineCap = 'round'; c.lineJoin = 'round';
+   const sg = ch.v >= 0 ? 1 : -1, sz = 5 + Math.min(9, Math.abs(ch.v) * 0.55), cy = hz - hc - 38 - sg * a * 28, cxh = X[j] + gap * 0.3;
+   c.save(); c.globalAlpha = beamA * (1 - a); c.strokeStyle = rgb(CORE[j]); c.shadowColor = COL[j]; c.shadowBlur = 8; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round';
    c.beginPath(); c.moveTo(cxh - sz, cy + sg * sz * 0.6); c.lineTo(cxh, cy - sg * sz * 0.6); c.lineTo(cxh + sz, cy + sg * sz * 0.6); c.stroke(); c.restore();
   }
   flash[j] *= Math.exp(-dt * 5);
@@ -586,10 +651,10 @@ function draw(dt, tt) {
  for (const p of pulses) {
   const f = Math.max(0, Math.min(1, (vt - p.t0) / (p.t1 - p.t0))), e = f * f * (3 - 2 * f);
   const tx = X[p.j], ty = hz - maxH * dx[p.j] / 100, mx = (p.sx + tx) / 2, my = Math.min(p.sy, ty) - H * 0.12;
-  const px = (1 - e) * (1 - e) * p.sx + 2 * (1 - e) * e * mx + e * e * tx, py = (1 - e) * (1 - e) * p.sy + 2 * (1 - e) * e * my + e * e * ty, r = 2.5 + Math.abs(p.v) * 0.75;
+  const px = (1 - e) * (1 - e) * p.sx + 2 * (1 - e) * e * mx + e * e * tx, py = (1 - e) * (1 - e) * p.sy + 2 * (1 - e) * e * my + e * e * ty, r = 2 + Math.abs(p.v) * 0.6;
   c.save(); c.globalAlpha = beamA * (0.45 + 0.45 * e); c.shadowColor = COL[p.j]; c.shadowBlur = 12;
-  if (p.v > 0) { c.fillStyle = COL[p.j]; c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); }
-  else { c.strokeStyle = COL[p.j]; c.lineWidth = 3; c.beginPath(); c.arc(px, py, r, 0, 7); c.stroke(); }
+  if (p.v > 0) { c.fillStyle = rgb(CORE[p.j]); c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); }
+  else { c.strokeStyle = rgb(CORE[p.j]); c.lineWidth = 2.4; c.beginPath(); c.arc(px, py, r + 0.5, 0, 7); c.stroke(); }
   c.restore();
  }
  // all five in tune: the water answers
@@ -634,12 +699,13 @@ function frame(ts) {
   while (acc >= RE.DT && s.phase !== 'ended') { handle(RE.step(s)); acc -= RE.DT; }
  }
  // where the sky is: one day per stretch, night once it is over
- let sf = 0.1;
- if (cur === 'crawl') sf = 0.12;
+ let sf = 0.12;
  if (s && (cur === 'play' || cur === 'end')) sf = s.phase === 'ended' ? 1 : Math.max(0.03, RE.view(s).progress * 0.97);
  skyF += (sf - skyF) * (1 - Math.exp(-dt * (s && s.phase === 'ended' ? 0.9 : 3)));
  const ba = cur === 'play' && s ? (s.phase === 'ended' ? 0 : 1) : 0;
  beamA += (ba - beamA) * (1 - Math.exp(-dt * (ba ? 3 : 1.1)));
+ const ia = cur === 'start' ? 0.7 : cur === 'crawl' ? 1 : 0;
+ idleA += (ia - idleA) * (1 - Math.exp(-dt * 2.5));
  draw(dt, tt);
  if (cur === 'play') hud();
  requestAnimationFrame(frame);
@@ -700,7 +766,7 @@ function renderCard() {
  const { sum, big, sub, refl } = endData;
  const k = document.createElement('canvas'); k.width = 1080; k.height = 1350;
  const c = k.getContext('2d');
- c.fillStyle = '#05060b'; c.fillRect(0, 0, 1080, 1350);
+ c.fillStyle = '#020a1f'; c.fillRect(0, 0, 1080, 1350);
  pentagon(c, 540, 690, 360, sum.chosenShape, sum.heldShape, 2);
  c.textAlign = 'center';
  c.fillStyle = '#eef0f6'; c.font = '150px "Instrument Serif", Georgia, serif'; c.fillText(big, 540, 220);
