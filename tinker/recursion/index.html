@@ -6,7 +6,17 @@
 <meta name="theme-color" content="#020e28">
 <meta name="description" content="Recursion. Five lights, five keys, one life. Hold the shape you chose for as long as you can.">
 <title>Recursion</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070d'/%3E%3Cpath d='M9 26V15M13 26V10M17 26V13M21 26V8M25 26V16' stroke='%23eef0f6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23020e28'/%3E%3Cstop offset='.6' stop-color='%23132a5a'/%3E%3Cstop offset='.74' stop-color='%237a6690'/%3E%3Cstop offset='.76' stop-color='%232a3262'/%3E%3Cstop offset='1' stop-color='%23071639'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23s)'/%3E%3Cg stroke-linecap='round'%3E%3Cg stroke-width='4.2' stroke-opacity='.42'%3E%3Cpath d='M8 23.5V15' stroke='%237fe3c0'/%3E%3Cpath d='M12 23.5V11' stroke='%23ffb88a'/%3E%3Cpath d='M16 23.5V9' stroke='%237fb2ff'/%3E%3Cpath d='M20 23.5V12' stroke='%23ff8fb1'/%3E%3Cpath d='M24 23.5V13' stroke='%23ffd56b'/%3E%3C/g%3E%3Cg stroke-width='1.5'%3E%3Cpath d='M8 23.5V15' stroke='%23dff8ef'/%3E%3Cpath d='M12 23.5V11' stroke='%23ffeee2'/%3E%3Cpath d='M16 23.5V9' stroke='%23dfecff'/%3E%3Cpath d='M20 23.5V12' stroke='%23ffe3eb'/%3E%3Cpath d='M24 23.5V13' stroke='%23fff4da'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="Recursion">
+<meta property="og:description" content="Five lights, five keys, one life. Hold the shape you chose for as long as you can.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spiffler.xyz/tinker/recursion/">
+<meta property="og:image" content="https://spiffler.xyz/tinker/recursion/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five thin beams of coloured light standing in still water under a deep blue dawn, beneath the word Recursion.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* VOICE   quiet, adult, unhurried. a life seen from the shore.
    IDEA    a living instrument: five columns of light standing in still water,
@@ -308,6 +318,7 @@ function unlock() {
   } catch (e) { musicGain = null; }
  }
  if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+ audioSession();
  if (!primed) {
   primed = true;
   // iOS lets an element play later only if it was started inside a gesture once
@@ -315,6 +326,8 @@ function unlock() {
   if (cur === 'start') playTrack('theme', true, 0.7);
  }
 }
+// iPhone: while sound is on, play through the silent switch like a music app (Safari 16.4+; elsewhere a no-op)
+function audioSession() { try { if (navigator.audioSession) navigator.audioSession.type = muted ? 'auto' : 'playback'; } catch (e) {} }
 function setMusic(v, tc) {
  musicLevel = v;
  const target = muted ? 0 : v;
@@ -353,7 +366,7 @@ function bell() { tone(NOTE[2] * 2, 0.07, 3.2); setTimeout(() => tone(NOTE[4] * 
    dotted-eighth delay and a long hall. Intensity follows the stretch. */
 let useGen = false, genSwellUntil = 0;
 const GEN = (() => {
- let on = false, timer = 0, next = 0, step = 0, out = null, verb = null, dly = null, padBus = null, chordIdx = 0, level = 0.4;
+ let on = false, timer = 0, next = 0, step = 0, out = null, verb = null, dly = null, padBus = null, chordIdx = 0, level = 0.4, vol = 1.3;
  const E8 = 60 / 76 / 2;
  const CH = [
   { pad: [146.83, 220.00, 329.63, 369.99], arp: [587.33, 440.00, 659.26, 739.99, 880.00, 659.26, 587.33, 739.99] }, // D add9
@@ -412,7 +425,7 @@ const GEN = (() => {
   }
   padBus.frequency.setTargetAtTime(550 + level * 1500, AC.currentTime, 1.5);
  }
- function sync(tc) { if (out && AC) out.gain.setTargetAtTime(on && !muted && !document.hidden ? 0.85 : 0, AC.currentTime, tc || 0.3); }
+ function sync(tc) { if (out && AC) out.gain.setTargetAtTime(on && !muted && !document.hidden ? vol : 0, AC.currentTime, tc || 0.3); }
  return {
   start() {
    if (!AC || on) return;
@@ -422,7 +435,7 @@ const GEN = (() => {
    timer = setInterval(tick, 50); tick();
   },
   stop() { if (!on) return; on = false; clearInterval(timer); sync(0.8); },
-  set(v) { level = v; },
+  set(v, g) { level = v; if (g !== vol) { vol = g; sync(1.2); } }, // g: louder alone, softer under the chord in play
   sync
  };
 })();
@@ -796,7 +809,7 @@ function frame(ts) {
   else if (cur === 'end') lv = 0.22;
   else if (cur === 'play' && s) lv = paused ? 0.2 : s.phase === 'ended' ? 0.25 : 0.5 + 0.35 * Math.sin(Math.PI * Math.min(1, RE.view(s).progress));
   if (performance.now() < genSwellUntil) lv = Math.min(1, lv + 0.2);
-  GEN.set(lv);
+  GEN.set(lv, cur === 'play' ? 0.85 : 1.3);
  }
  draw(dt, tt);
  if (cur === 'play') hud();
