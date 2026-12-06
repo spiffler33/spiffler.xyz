@@ -638,7 +638,9 @@
 
   // ------------------------------------------------------------------- views
   function score(s) { // 0..100: share of your span held in shape
-    return 100 * s.held / s.span;
+    // The span is never shorter than the life actually lived: an illness that
+    // arrives after the years it takes have already passed takes only the rest.
+    return 100 * s.held / Math.max(s.span, s.elapsedSpan || 0);
   }
   function classicScore(s) { return s.samples ? s.classicTotal / s.samples : 0; }
 
